@@ -1,3 +1,4 @@
+
 from item import Item
 
 class Book(Item):
@@ -7,7 +8,7 @@ class Book(Item):
 
     @property
     def available(self):
-        return self._copies
+        return self._copies > 0
 
     def borrow(self):
         if self._copies > 0:
@@ -19,7 +20,7 @@ class Book(Item):
         self._copies += 1
 
     def describe(self):
-        return f"{self.title} by {self.author} ({self.available} available)"
+        return f"{self.title} by {self.author} ({self._copies} copies)"
 
     def loan_days(self):
         return 14
